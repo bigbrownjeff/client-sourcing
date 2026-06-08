@@ -1,0 +1,4 @@
+company,first,last,title,industry,signal,pain,wedge,channel,score,tier,next_action,email
+NorthLoop Health,Dana,Reyes,VP Data,Healthcare,Series B $40M (telehealth),"Scaling a HIPAA AI clinician — PHI leaks through logging/eval, not the obvious fields","Healthcare-AI privacy lead; PHI-safe model logging & eval on a prior telehealth build",Founder email,95,A,Send PHI-exposure teardown then a direct touch,
+Falcon Credit,Sam,Okafor,Head of Risk,Financial Services,Series B; model-risk mandate,"AI underwriting must be contestable — auditability + fairness are a revenue issue","Reduced bias-parity gaps on a regulated lending model by an order of magnitude",Direct email,90,A,Send governance one-pager,
+Tidewater Retail,Robin,Lindqvist,CMO,Retail,Series C; new CMO; post-iOS measurement pain,"Spend is a black box after the iOS measurement changes","Rebuilt post-iOS marketing measurement; recovered attribution & reallocated spend",Warm intro,68,B,Find a mutual for a warm intro,

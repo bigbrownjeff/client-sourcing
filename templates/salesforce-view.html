@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Template — Salesforce "Lead list view" mockup (illustrative, self-contained).
+  Shows how examples/leads.salesforce.csv looks once imported into Salesforce as Leads.
+  This is a static visual approximation of Lightning Experience for a leave-behind / a Note figure,
+  NOT a live Salesforce page. Fictional data. Replace rows to reuse.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leads · Client-Sourcing Sweep</title>
+<style>
+  :root{--sf-blue:#0176d3;--sf-navy:#032d60;--ink:#181818;--muted:#5c5c5c;--line:#e5e5e5;
+    --bg:#f3f3f3;--hot:#ba0517;--warm:#a76a08;--cold:#5c5c5c;--hotbg:#fef1ee;--warmbg:#fbf3e0;--coldbg:#f1f1f1;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .shell{max-width:1040px;margin:18px auto;padding:0 16px}
+  .note{font-size:12px;color:var(--muted);margin:0 2px 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    box-shadow:0 2px 4px rgba(0,0,0,.07)}
+  .hdr{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .obj{width:34px;height:34px;border-radius:7px;background:var(--sf-blue);color:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:18px}
+  .obj svg{width:20px;height:20px;fill:#fff}
+  .htitle .k{font-size:11px;color:var(--muted);letter-spacing:.02em}
+  .htitle .v{font-size:18px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+  .htitle .v .chev{color:var(--muted);font-size:12px}
+  .count{margin-left:auto;font-size:12px;color:var(--muted)}
+  .toolbar{display:flex;gap:8px;padding:8px 16px;border-bottom:1px solid var(--line);background:#fafafa}
+  .btn{border:1px solid #c9c9c9;background:#fff;border-radius:4px;padding:4px 12px;font-size:12px;color:#0b5cab}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);
+    background:#fafafa;font-weight:600;white-space:nowrap}
+  th .sort{color:#c0c0c0;margin-left:3px}
+  tr:hover td{background:#f8fbff}
+  td.name a{color:var(--sf-blue);text-decoration:none;font-weight:600}
+  td.name a:hover{text-decoration:underline}
+  .rating{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:12px}
+  .dot{width:9px;height:9px;border-radius:50%}
+  .rating.Hot{color:var(--hot)} .rating.Hot .dot{background:var(--hot)}
+  .rating.Warm{color:var(--warm)} .rating.Warm .dot{background:var(--warm)}
+  .rating.Cold{color:var(--cold)} .rating.Cold .dot{background:var(--cold)}
+  .score{font-weight:700}
+  .tier{display:inline-block;min-width:20px;text-align:center;padding:1px 6px;border-radius:10px;
+    font-size:11px;font-weight:700}
+  .tier.A{background:var(--hotbg);color:var(--hot)} .tier.B{background:var(--warmbg);color:var(--warm)}
+  .status{display:inline-block;padding:2px 8px;border:1px solid #d4d4d4;border-radius:11px;font-size:11px;color:#444;background:#fff;white-space:nowrap}
+  .sub{color:var(--muted);font-size:11.5px}
+  .foot{font-size:11px;color:var(--muted);padding:9px 16px;border-top:1px solid var(--line);background:#fafafa}
+</style>
+</head>
+<body>
+<div class="shell">
+  <p class="note">Illustrative mockup — a static approximation of the Salesforce Lightning Lead list view, not a live page. Fictional data.</p>
+  <div class="card">
+    <div class="hdr">
+      <div class="obj" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></svg>
+      </div>
+      <div class="htitle">
+        <div class="k">Leads</div>
+        <div class="v">Client-Sourcing Sweep <span class="chev">▾</span></div>
+      </div>
+      <div class="count">3 items · sorted by Score</div>
+    </div>
+    <div class="toolbar">
+      <span class="btn">New</span><span class="btn">Import</span><span class="btn">Send List Email</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th><th>Company</th><th>Title</th><th>Industry</th>
+          <th>Lead Status</th><th>Rating</th><th>Score<span class="sort">▾</span></th>
+          <th>Tier</th><th>Signal</th><th>Next Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="name"><a href="#">Dana Reyes</a></td>
+          <td>NorthLoop Health</td><td>VP Data</td><td>Healthcare</td>
+          <td><span class="status">Open - Not Contacted</span></td>
+          <td><span class="rating Hot"><span class="dot"></span>Hot</span></td>
+          <td class="score">95</td><td><span class="tier A">A</span></td>
+          <td class="sub">Series B $40M (telehealth)</td>
+          <td class="sub">Send PHI-exposure teardown</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="#">Sam Okafor</a></td>
+          <td>Falcon Credit</td><td>Head of Risk</td><td>Financial Services</td>
+          <td><span class="status">Open - Not Contacted</span></td>
+          <td><span class="rating Hot"><span class="dot"></span>Hot</span></td>
+          <td class="score">90</td><td><span class="tier A">A</span></td>
+          <td class="sub">Series B; model-risk mandate</td>
+          <td class="sub">Send governance one-pager</td>
+        </tr>
+        <tr>
+          <td class="name"><a href="#">Robin Lindqvist</a></td>
+          <td>Tidewater Retail</td><td>CMO</td><td>Retail</td>
+          <td><span class="status">Open - Not Contacted</span></td>
+          <td><span class="rating Warm"><span class="dot"></span>Warm</span></td>
+          <td class="score">68</td><td><span class="tier B">B</span></td>
+          <td class="sub">Series C; new CMO; iOS measurement</td>
+          <td class="sub">Find a mutual for a warm intro</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="foot">Generated from <code>examples/leads.salesforce.csv</code> via the Data Import Wizard · LeadSource = Client-Sourcing Sweep</div>
+  </div>
+</div>
+</body>
+</html>

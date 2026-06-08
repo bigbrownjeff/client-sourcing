@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 248" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect width="1000" height="248" fill="#f3f3f3"/>
+  <rect x="10" y="10" width="980" height="230" rx="8" fill="#ffffff" stroke="#e5e5e5"/>
+
+  <!-- title bar -->
+  <rect x="24" y="22" width="34" height="34" rx="7" fill="#0176d3"/>
+  <circle cx="41" cy="34" r="4.6" fill="#ffffff"/>
+  <path d="M33 50 a8 8 0 0 1 16 0 z" fill="#ffffff"/>
+  <text x="70" y="33" font-size="11" fill="#5c5c5c">Leads</text>
+  <text x="70" y="52" font-size="17" font-weight="700" fill="#032d60">Client-Sourcing Sweep <tspan fill="#9aa0a8">▾</tspan></text>
+  <text x="976" y="48" font-size="12" fill="#5c5c5c" text-anchor="end">3 items · sorted by Score</text>
+
+  <!-- toolbar / divider -->
+  <line x1="10" y1="70" x2="990" y2="70" stroke="#e5e5e5"/>
+
+  <!-- header row -->
+  <rect x="10" y="74" width="980" height="26" fill="#fafafa"/>
+  <g font-size="10" fill="#5c5c5c" font-weight="700" letter-spacing="0.4" font-family="ui-monospace,Menlo,monospace">
+    <text x="24" y="91">NAME</text>
+    <text x="150" y="91">COMPANY</text>
+    <text x="290" y="91">TITLE</text>
+    <text x="395" y="91">LEAD STATUS</text>
+    <text x="530" y="91">RATING</text>
+    <text x="630" y="91">SCORE</text>
+    <text x="686" y="91">TIER</text>
+    <text x="748" y="91">SIGNAL</text>
+  </g>
+  <line x1="10" y1="100" x2="990" y2="100" stroke="#e5e5e5"/>
+
+  <!-- row 1 -->
+  <text x="24" y="124" font-size="12.5" font-weight="700" fill="#0176d3">Dana Reyes</text>
+  <text x="150" y="124" font-size="12.5" fill="#181818">NorthLoop Health</text>
+  <text x="290" y="124" font-size="12.5" fill="#181818">VP Data</text>
+  <rect x="392" y="112" width="124" height="17" rx="9" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="400" y="124" font-size="9.5" fill="#444444">Open – Not Contacted</text>
+  <circle cx="534" cy="120" r="4" fill="#ba0517"/>
+  <text x="545" y="124" font-size="12" font-weight="700" fill="#ba0517">Hot</text>
+  <text x="632" y="124" font-size="13" font-weight="700" fill="#181818">95</text>
+  <rect x="684" y="112" width="22" height="17" rx="8.5" fill="#fef1ee"/>
+  <text x="695" y="124" font-size="11" font-weight="700" fill="#ba0517" text-anchor="middle">A</text>
+  <text x="748" y="124" font-size="11" fill="#5c5c5c">Series B $40M (telehealth)</text>
+  <line x1="10" y1="138" x2="990" y2="138" stroke="#eeeeee"/>
+
+  <!-- row 2 -->
+  <text x="24" y="160" font-size="12.5" font-weight="700" fill="#0176d3">Sam Okafor</text>
+  <text x="150" y="160" font-size="12.5" fill="#181818">Falcon Credit</text>
+  <text x="290" y="160" font-size="12.5" fill="#181818">Head of Risk</text>
+  <rect x="392" y="148" width="124" height="17" rx="9" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="400" y="160" font-size="9.5" fill="#444444">Open – Not Contacted</text>
+  <circle cx="534" cy="156" r="4" fill="#ba0517"/>
+  <text x="545" y="160" font-size="12" font-weight="700" fill="#ba0517">Hot</text>
+  <text x="632" y="160" font-size="13" font-weight="700" fill="#181818">90</text>
+  <rect x="684" y="148" width="22" height="17" rx="8.5" fill="#fef1ee"/>
+  <text x="695" y="160" font-size="11" font-weight="700" fill="#ba0517" text-anchor="middle">A</text>
+  <text x="748" y="160" font-size="11" fill="#5c5c5c">Series B; model-risk mandate</text>
+  <line x1="10" y1="174" x2="990" y2="174" stroke="#eeeeee"/>
+
+  <!-- row 3 -->
+  <text x="24" y="196" font-size="12.5" font-weight="700" fill="#0176d3">Robin Lindqvist</text>
+  <text x="150" y="196" font-size="12.5" fill="#181818">Tidewater Retail</text>
+  <text x="290" y="196" font-size="12.5" fill="#181818">CMO</text>
+  <rect x="392" y="184" width="124" height="17" rx="9" fill="#ffffff" stroke="#d4d4d4"/>
+  <text x="400" y="196" font-size="9.5" fill="#444444">Open – Not Contacted</text>
+  <circle cx="534" cy="192" r="4" fill="#a76a08"/>
+  <text x="545" y="196" font-size="12" font-weight="700" fill="#a76a08">Warm</text>
+  <text x="632" y="196" font-size="13" font-weight="700" fill="#181818">68</text>
+  <rect x="684" y="184" width="22" height="17" rx="8.5" fill="#fbf3e0"/>
+  <text x="695" y="196" font-size="11" font-weight="700" fill="#a76a08" text-anchor="middle">B</text>
+  <text x="748" y="196" font-size="11" fill="#5c5c5c">Series C; new CMO; iOS measurement</text>
+
+  <!-- footer -->
+  <text x="24" y="228" font-size="10.5" fill="#9aa0a8">Illustrative Lightning list view · generated from examples/leads.salesforce.csv · fictional data</text>
+</svg>

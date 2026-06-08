@@ -1,0 +1,2 @@
+date_added,company,person,role,signal,signal_type,pain_hypothesis,wedge_receipt,channel,score,tier,artifact,status,last_touch,next_action,next_date,notes
+2026-06-08,EXAMPLE Acme Health,Dana Lee,VP Data,Series B $40M announced,funding,"new data org, no governance layer",AI-governance + fairness lead (prior role),leading-signal email,88,A,"90-day data plan one-pager",drafted,,send value artifact,2026-06-10,"warm path via a mutual?"

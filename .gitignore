@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Real pipeline / CRM data stays private. The fictional worked example in examples/
+# is force-included below so the demo ships; everything else you generate is ignored.
+pipeline.csv
+*.local.csv
+*.local.md
+*.salesforce.csv
+!examples/leads.salesforce.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

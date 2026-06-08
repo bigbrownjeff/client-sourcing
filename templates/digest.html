@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Template — pretty HTML sourcing digest (self-contained, no dependencies).
+  Open in a browser, or attach/paste into an email for a weekly roll-up.
+  To reuse: replace the <article class="lead"> blocks with your own scored leads.
+  The data shown is a fictional worked example (NorthLoop / Falcon / Tidewater),
+  scored under a "privacy & AI-governance" positioning. Numbers come from scripts/lead_score.py.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourcing digest</title>
+<style>
+  :root{
+    --ink:#16181d; --muted:#6b7280; --line:#e7e8ec; --paper:#fff; --bg:#f5f6f8;
+    --a:#1f7a4d; --a-bg:#e7f4ec; --b:#a76a08; --b-bg:#fbf1df; --kill:#9aa0a8; --kill-bg:#f0f1f3;
+    --chip:#11181f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+  header.masthead{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+  .eyebrow{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted)}
+  h1{font:600 23px/1.2 Georgia,"Times New Roman",serif;margin:8px 0 4px}
+  .sub{color:var(--muted);font-size:13px}
+  .lead{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:16px 18px;margin-top:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .lead .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .lead .co{font:600 17px/1.25 Georgia,serif;margin:0}
+  .lead .meta{font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .score{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:62px;padding:8px 6px;border-radius:9px;text-align:center}
+  .score .n{font:700 20px/1 Georgia,serif}
+  .score .t{font:700 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.1em;margin-top:3px}
+  .score.A{background:var(--a-bg);color:var(--a)} .score.B{background:var(--b-bg);color:var(--b)}
+  .score.KILL{background:var(--kill-bg);color:var(--kill)}
+  .row{display:grid;grid-template-columns:84px 1fr;gap:6px 12px;margin-top:12px;font-size:14px}
+  .row dt{font:600 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted)}
+  .row dd{margin:0}
+  .opener{margin-top:13px;padding:12px 14px;background:#fbfcfd;border:1px solid var(--line);
+    border-left:3px solid var(--a);border-radius:6px;font-size:13.5px;color:#23262d}
+  .opener .lbl{font:600 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+  footer{margin-top:26px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+  .pill{display:inline-block;padding:1px 7px;border-radius:20px;background:var(--chip);color:#fff;
+    font:600 10px/1.7 ui-monospace,Menlo,monospace;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Client-Sourcing Sweep · Lens: Privacy &amp; AI-Governance</div>
+    <h1>Daily Sourcing Digest</h1>
+    <div class="sub">Monday, June 8, 2026 · 3 qualified leads · ranked by fit × budget × timing × edge</div>
+  </header>
+
+  <article class="lead">
+    <div class="top">
+      <div>
+        <p class="co">NorthLoop Health</p>
+        <div class="meta">Healthcare · Founder email · owner: you</div>
+      </div>
+      <div class="score A"><span class="n">95</span><span class="t">A</span></div>
+    </div>
+    <dl class="row">
+      <dt>Signal</dt><dd>Series B, $40M (telehealth) — announced this week.</dd>
+      <dt>Pain</dt><dd>Scaling a HIPAA AI clinician; PHI leaks through logging and eval loops, not the obvious fields.</dd>
+      <dt>Wedge</dt><dd>Healthcare-AI privacy lead — shipped PHI-safe model logging and eval on a prior telehealth build.</dd>
+    </dl>
+    <div class="opener"><span class="lbl">Value-first opener</span>
+      Congrats on the $40M. Scaling a HIPAA-compliant AI clinician is where privacy stops being a checklist and becomes the product — and the failure mode I'd watch is PHI in logging and eval loops, not the obvious PII fields. I'll send a one-page teardown of the top 5 PHI-exposure points in an LLM consult flow, no ask attached. Want it?
+    </div>
+  </article>
+
+  <article class="lead">
+    <div class="top">
+      <div>
+        <p class="co">Falcon Credit</p>
+        <div class="meta">Financial Services · Direct email · owner: you</div>
+      </div>
+      <div class="score A"><span class="n">90</span><span class="t">A</span></div>
+    </div>
+    <dl class="row">
+      <dt>Signal</dt><dd>Series B; new model-risk mandate.</dd>
+      <dt>Pain</dt><dd>AI underwriting has to be contestable — auditability and fairness are a revenue issue, not just compliance.</dd>
+      <dt>Wedge</dt><dd>Reduced bias-parity gaps on a regulated lending model by an order of magnitude.</dd>
+    </dl>
+    <div class="opener"><span class="lbl">Value-first opener</span>
+      Denial and approval models live or die on whether a regulator or a customer can contest the logic. I've cut model parity gaps by an order of magnitude on regulated models — happy to send a short note on making underwriting defensible end-to-end. Useful?
+    </div>
+  </article>
+
+  <article class="lead">
+    <div class="top">
+      <div>
+        <p class="co">Tidewater Retail</p>
+        <div class="meta">Retail · Warm intro · owner: you</div>
+      </div>
+      <div class="score B"><span class="n">68</span><span class="t">B</span></div>
+    </div>
+    <dl class="row">
+      <dt>Signal</dt><dd>Series C; new CMO; post-iOS measurement pain.</dd>
+      <dt>Pain</dt><dd>Spend went into a black box after the iOS measurement changes.</dd>
+      <dt>Wedge</dt><dd>Rebuilt post-iOS marketing measurement — recovered attribution and reallocated spend.</dd>
+    </dl>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">
+      <span class="pill">B · warm it up</span> &nbsp; Off the privacy lens — find a mutual for an intro, or wait for a sharper trigger.
+    </p>
+  </article>
+
+  <footer>
+    Fictional worked example. Scores computed by <code>scripts/lead_score.py</code>; rankings shift with the active positioning
+    (see <code>examples/icp-variants.md</code>). Real prospect digests are private — never publish one.
+  </footer>
+</div>
+</body>
+</html>
