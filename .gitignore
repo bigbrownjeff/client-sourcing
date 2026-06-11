@@ -18,3 +18,15 @@ pipeline.csv
 Thumbs.db
 .idea/
 .vscode/
+
+# private network data — never commit (see SKILL.md guardrails)
+Connections.csv
+*onnections*.csv
+network.csv
+*network_path*
+*second*degree*
+2nd*.csv
+*CUTS*
+*cuts*
+*LinkedInDataExport*
+*linkedin*export*

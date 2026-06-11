@@ -122,3 +122,10 @@ buyer pain). Ten minutes here is worth more than any other change.
 ## License
 
 MIT © 2026 Jeff Pinto. See [LICENSE](LICENSE).
+
+## Privacy
+
+The network features read your LinkedIn Connections export. That file, and everything derived
+from it, stays local: the email/URL/connected-on columns are dropped at ingest, all generated
+outputs use gitignored `*.local.csv` / `*.local.md` names, and `examples/` is 100% fictional.
+Never commit real connection or prospect data — treat a real name in a commit as an incident.
