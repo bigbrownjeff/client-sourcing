@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+(An `email` input column is accepted but never exported.)
 to_salesforce_csv.py — turn a scored sweep into a Salesforce-importable Lead CSV.
 
 Reads a sweep CSV (the format in examples/leads.input.csv) and writes a CSV whose headers
@@ -84,6 +85,12 @@ def main() -> int:
         return 1
 
     out = a.output or (os.path.splitext(a.input)[0] + ".salesforce.csv")
+    norm_out = os.path.normpath(out).replace(os.sep, "/")
+    if norm_out.startswith("examples/") or "/examples/" in f"/{norm_out}":
+        print("refusing to write into examples/: that path is committed to a public repo. "
+              "Real prospect exports are private — write elsewhere (gitignored as *.salesforce.csv).",
+              file=sys.stderr)
+        return 1
     cols = STANDARD + ([] if a.no_custom else CUSTOM)
 
     with open(a.input, newline="", encoding="utf-8") as fh:

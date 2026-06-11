@@ -14,6 +14,15 @@ Axes:
 Weights reflect outbound reality: timing and edge break ties, fit gates everything,
 budget keeps you from chasing the unfundable.
 
+v3 additions:
+  closeness  0-6 LinkedIn network-closeness (from scripts/network_pass.py). Applied as a
+             multiplier: final = min(100, base * (1 + closeness/4)). Warm paths outrank
+             cold perfect-fits on purpose.
+  mega       Hard gate: orgs that will never hire a solo shop (Big Tech, frontier labs,
+             mega health systems/payors, public mega-caps) are KILL regardless of score...
+  warm       ...UNLESS a 1st-degree senior path exists -> tier W (warm exception,
+             relationship-led, not cold-ICP). The lead re-enters only through the person.
+
 Usage:
   # interactive
   python3 lead_score.py
@@ -43,8 +52,19 @@ def score(fit: float, budget: float, timing: float, edge: float) -> float:
     return round(raw / MAX_PER_AXIS * 100, 1)           # 0..100
 
 
-def tier(total: float, fit: float, budget: float) -> tuple[str, str]:
+def apply_closeness(base: float, closeness: float) -> float:
+    if not (0 <= closeness <= 6):
+        raise ValueError(f"closeness must be 0..6, got {closeness}")
+    return round(min(100.0, base * (1 + closeness / 4)), 1)
+
+
+def tier(total: float, fit: float, budget: float,
+         mega: bool = False, warm: bool = False) -> tuple[str, str]:
     """Return (tier, recommended action). Hard gates override the raw score."""
+    if mega and not warm:
+        return "KILL", "Mega-org: won't outsource to a solo shop. Re-enter only via a 1st-degree senior path (warm)."
+    if mega and warm:
+        return "W", "Warm exception: relationship-led only. Work the person, not the funnel; no cold artifacts."
     if fit <= 2:
         return "KILL", "Off-ICP. Don't spend a value artifact. Archive."
     if budget <= 1:
@@ -56,11 +76,12 @@ def tier(total: float, fit: float, budget: float) -> tuple[str, str]:
     return "C", "Low priority. Add to nurture; re-score only on a fresh signal."
 
 
-def render(company: str, fit, budget, timing, edge, note: str) -> str:
-    total = score(fit, budget, timing, edge)
-    t, action = tier(total, fit, budget)
+def render(company: str, fit, budget, timing, edge, note: str,
+           closeness: float = 0.0, mega: bool = False, warm: bool = False) -> str:
+    total = apply_closeness(score(fit, budget, timing, edge), closeness)
+    t, action = tier(total, fit, budget, mega, warm)
     head = f"{company or '(unnamed lead)'} — {total}/100  [{t}]"
-    bar = f"  fit {fit}  budget {budget}  timing {timing}  edge {edge}"
+    bar = f"  fit {fit}  budget {budget}  timing {timing}  edge {edge}  closeness {closeness}"
     line = f"  → {action}"
     extra = f"  note: {note}" if note else ""
     return "\n".join([head, bar, line] + ([extra] if extra else []))
@@ -71,9 +92,12 @@ def run_csv(path: str) -> int:
     with open(path, newline="", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             try:
-                total = score(float(r["fit"]), float(r["budget"]),
-                              float(r["timing"]), float(r["edge"]))
-                t, action = tier(total, float(r["fit"]), float(r["budget"]))
+                closeness = float(r.get("closeness") or 0)
+                mega = (r.get("mega") or "").strip().lower() in ("1", "true", "yes", "y")
+                warm = (r.get("warm") or "").strip().lower() in ("1", "true", "yes", "y")
+                total = apply_closeness(score(float(r["fit"]), float(r["budget"]),
+                                              float(r["timing"]), float(r["edge"])), closeness)
+                t, action = tier(total, float(r["fit"]), float(r["budget"]), mega, warm)
             except (KeyError, ValueError) as e:
                 print(f"skip row {r.get('company','?')}: {e}", file=sys.stderr)
                 continue
@@ -102,7 +126,11 @@ def main() -> int:
     p.add_argument("--edge", type=float)
     p.add_argument("--company", default="")
     p.add_argument("--note", default="")
-    p.add_argument("--csv", help="batch-score a CSV (company,fit,budget,timing,edge,note)")
+    p.add_argument("--closeness", type=float, default=0.0,
+                   help="0-6 network closeness from scripts/network_pass.py")
+    p.add_argument("--mega", action="store_true", help="hard gate: org won't hire a solo shop")
+    p.add_argument("--warm", action="store_true", help="1st-degree senior path exists (with --mega -> tier W)")
+    p.add_argument("--csv", help="batch CSV (company,fit,budget,timing,edge,note[,closeness,mega,warm])")
     a = p.parse_args()
 
     if a.csv:
@@ -118,7 +146,8 @@ def main() -> int:
         a.note = a.note or input("note (optional): ").strip()
         print()
 
-    print(render(a.company, a.fit, a.budget, a.timing, a.edge, a.note))
+    print(render(a.company, a.fit, a.budget, a.timing, a.edge, a.note,
+                 a.closeness, a.mega, a.warm))
     return 0
 
 

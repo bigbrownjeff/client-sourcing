@@ -40,7 +40,7 @@ In **Setup → Object Manager → Lead → Fields & Relationships → New**, add
 1. Generate the CSV: `python3 scripts/to_salesforce_csv.py leads.input.csv -o leads.salesforce.csv`
 2. **Setup → Data Import Wizard → Leads → Add new records.**
 3. Map **CSV Header = Salesforce field** (the headers already match the API names, so it auto-maps).
-4. Set the matching/dedupe rule (by Company + Email is sensible) and run.
+4. Set the matching/dedupe rule (by Company + LastName is sensible) and run.
 
 > Works the same for HubSpot (import as Contacts/Companies), Pipedrive, or Affinity — the column
 > headers are plain, so any CRM's import mapper picks them up. Salesforce is just the strictest, so
