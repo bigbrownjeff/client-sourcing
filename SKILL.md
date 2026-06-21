@@ -51,12 +51,22 @@ reply rate and relationship quality are.
    `lead_score.py --closeness`: final = base × (1 + closeness/4). Warm paths outrank cold
    perfect-fits by design. A mega-org with a 1st-degree senior path re-enters as tier **W**
    (`--mega --warm`): relationship-led — work the person, never the cold funnel.
+3c. **Fit-gate: the second pass, would they pay an outsider for this?** Before you spend effort
+   on the artifact or the draft, run the wedge through `references/fit-gate.md`: is it (1) not
+   already in-house (table-stakes test), (2) something they need an outside edge for, with a
+   nameable structural reason (edge test), and (3) something the named buyer would actually fund
+   (pay test)? The four-axis scorer ranks the lead; this gate vets the *wedge you would open with*.
+   Fail it and you change the wedge or downgrade the lead to a relationship. The recurring trap to
+   re-aim around: anything leaning on "independence" collides with an incumbent the buyer already
+   pays, and no buyer funds an artifact that indicts them, so the surviving wedge is buyer-controlled
+   and lands where no incumbent sits.
 4. **Value-first artifact (A-tier only).** Make something small and *real* — a chart, a teardown,
    a benchmark — specific to this target. Giving value before asking is the 5–10× reply-rate move.
    Use `data:analyze` / `data:create-viz` / `data:build-dashboard`.
 5. **Draft.** Personalized note grounded in `positioning.md` receipts. Insight-led, one clear ask,
    no "let me help" availability-speak. Pick the template in `references/pitch-playbook.md` that
-   matches the channel and signal.
+   matches the channel and signal. Lead with the wedge that cleared the fit-gate (3c), framed as
+   buyer-controlled value the prospect would keep, never as an audit of their own work.
 6. **Track.** Append to the CRM (`assets/pipeline-template.csv` → copy somewhere persistent, or a
    Sheet/Notion via connector). Log at touch #1 so you can see coverage (target 3–4× pipeline).
 7. **Review & send.** The operator approves *every* send. Use the Gmail connector to draft/send and
