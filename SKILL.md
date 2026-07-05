@@ -87,6 +87,11 @@ When asked "who should I reach out to," do this:
    since the last sweep) — near-misses get logged for the next run, not shipped.
 5. For the top 3–5, draft the value-first artifact idea + the outreach message.
 6. Append all of them to the CRM. Flag anything that needs the user's judgment.
+   **If a swept company already has a `candidates` row, UPDATE that row (tier, score,
+   fit/budget/timing/edge, and score_reasons with sweep provenance) in the same transaction as the
+   note INSERT — never write a sweep note against a stale row.** A note that says "tier A" beside a
+   row that says KILL is a record conflict that silently drops the lead from tier-based triage
+   (the 2026-06-29 sweep did exactly this to 12 tier-A candidates; reconciled 2026-07-05).
 7. Log every kill with a one-line reason (name it `CUTS.local.md` — gitignored). Silent drops rot
    the pipeline; a logged cut can be resurrected when a warm path appears.
 
